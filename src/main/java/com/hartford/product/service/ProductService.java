@@ -1,0 +1,45 @@
+package com.hartford.product.service;
+
+import com.hartford.product.model.Product;
+import com.hartford.product.repo.Productrepo;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Service;
+
+import java.util.List;
+
+@Service
+public class ProductService {
+    @Autowired
+    private Productrepo repo;
+    public Product createProduct(Product product) {
+        return repo.save(product);
+    }
+
+    public List<Product> getAllProducts() {
+            return  repo.findAll();
+    }
+
+    public Product getProductById(int id) {
+        return repo.findById(id).orElse(null);
+    }
+
+    public Product updateProduct(int id, Product product) {
+        Product existingProduct = repo.findById(id).orElse(null);
+        if (existingProduct != null) {
+            existingProduct.setProductName(product.getProductName());
+            existingProduct.setDescription(product.getDescription());
+            existingProduct.setPrice(product.getPrice());
+            existingProduct.setQuantity(product.getQuantity());
+            return repo.save(existingProduct);
+        }
+        return null;
+    }
+
+    public void deleteProduct(int id) {
+        repo.deleteById(id);
+    }
+
+    public void deleteAllProducts() {
+        repo.deleteAll();
+    }
+}

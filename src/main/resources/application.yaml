@@ -1,0 +1,33 @@
+spring:
+  application:
+    name: product
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/manoj
+    username: root
+    password: 22071A12H8
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+
+  mvc:
+    throw-exception-if-no-handler-found: true
+
+  web:
+    resources:
+      add-mappings: false
+
+server:
+  port: 8080
+
+logging:
+  level:
+    org.springframework.web: DEBUG
+    com.farmhouse.booking: DEBUG
